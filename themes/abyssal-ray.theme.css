@@ -2,7 +2,7 @@
  * @name Abyssal Ray
  * @description Blue/purple/teal stingray theme. Night sea-sky with a stingray moon, teal text with a light blue outline, sparkles and clouds in every section, stingray cursors.
  * @author ad0rkableg33k
- * @version 1.3.0
+ * @version 1.4.0
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bowlby+One+SC&family=Cinzel:wght@400;700&family=Creepster&family=Fruktur:ital@0;1&family=Give+You+Glory&family=Inter:wght@400;700&family=Lexend:wght@400;700&family=Nunito:wght@400;700&family=Pirata+One&family=Poppins:wght@400;700&family=Quicksand:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Staatliches&display=swap");
@@ -12,6 +12,7 @@
    Fonts to pick from: Atkinson Hyperlegible, Bowlby One SC, Cinzel,
    Creepster, Fruktur, Give You Glory, Inter, Lexend, Nunito,
    Pirata One, Poppins, Quicksand, Space Grotesk, Staatliches
+   Colors: any hex code, like #63c7c4
    Glow: 0 = off, 1 = default, 5 = a lot
    ============================================================ */
 :root {
@@ -22,6 +23,14 @@
   --set-font-dm: "Space Grotesk";      /* messages and names in DMs */
   --set-font-channels: "Space Grotesk";
   --set-font-links: "Space Grotesk";
+  --set-color-text: #6fb8b8;  /* menus, buttons, everything else */
+  --set-color-header: #4bbfb8;
+  --set-color-chat: #6fb8b8;  /* messages in servers */
+  --set-color-dm: #6fb8b8;  /* messages and names in DMs */
+  --set-color-channels: #5f9aa6;  /* channel names */
+  --set-color-links: #7aaed4;
+  --set-color-sub: #5f9aa6;  /* -# subtext */
+  --set-color-glow: #a0d7ff;  /* glow around the letters */
   --set-glow-text: 1;
   --set-glow-links: 0;                 /* links and channel names */
 }
@@ -456,8 +465,8 @@ h1, h2, h3,
   --font-h1: var(--set-font-header), serif;
   --font-h2: var(--set-font-header), serif;
   --font-h3: var(--set-font-header), serif;
-  --ray-text-glow: 0 0 calc(var(--set-glow-text) * 2px) rgba(160, 215, 255, calc(var(--set-glow-text) * 0.35));
-  --ray-head-glow: 0 0 calc(var(--set-glow-text) * 3px) rgba(160, 215, 255, calc(var(--set-glow-text) * 0.5));
+  --ray-text-glow: 0 0 calc(var(--set-glow-text) * 2px) color-mix(in srgb, var(--set-color-glow) calc(var(--set-glow-text) * 35%), transparent);
+  --ray-head-glow: 0 0 calc(var(--set-glow-text) * 3px) color-mix(in srgb, var(--set-color-glow) calc(var(--set-glow-text) * 50%), transparent);
 }
 [class*="messageContent_"] { font-family: var(--set-font-chat), "Segoe UI", sans-serif !important; }
 body:has([class*="privateChannels_"]) [class*="messageContent_"],
@@ -474,5 +483,22 @@ h1, h2, h3,
 }
 a, a *, [class*="markup_"] a,
 [class*="sidebar_"] *, [class*="members_"] *, [class*="title_"] {
-  text-shadow: 0 0 calc(var(--set-glow-links) * 3px) rgba(122, 174, 212, calc(var(--set-glow-links) * 0.4)) !important;
+  text-shadow: 0 0 calc(var(--set-glow-links) * 3px) color-mix(in srgb, var(--set-color-glow) calc(var(--set-glow-links) * 40%), transparent) !important;
 }
+
+/* ---------- colors from YOUR SETTINGS ---------- */
+.theme-dark, .theme-light, .visual-refresh, :root {
+  --ray-text: var(--set-color-text);
+  --ray-header: var(--set-color-header);
+  --ray-link: var(--set-color-links);
+  --channels-default: var(--set-color-channels);
+}
+[class*="messageContent_"]:not([class*="isSending"]):not([class*="isFailed"]) { color: var(--set-color-chat) !important; }
+body:has([class*="privateChannels_"]) [class*="messageContent_"]:not([class*="isSending"]):not([class*="isFailed"]),
+[class*="privateChannels_"] [class*="name_"] { color: var(--set-color-dm) !important; }
+[class*="containerDefault_"] [class*="name_"],
+[class*="modeMuted_"] [class*="name_"] { color: var(--set-color-channels) !important; }
+[class*="modeSelected_"] [class*="name_"],
+[class*="modeUnread_"] [class*="name_"] { color: var(--set-color-text) !important; }
+[class*="markup_"] a { color: var(--set-color-links) !important; }
+[class*="markup_"] [class*="subtext"], [class*="markup_"] small, [class*="subtext_"] { color: var(--set-color-sub) !important; }

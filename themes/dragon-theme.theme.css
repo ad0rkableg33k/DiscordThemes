@@ -2,7 +2,7 @@
  * @name Amethyst Wyrm
  * @description Purple/teal/magenta dragon theme. Night sky with a dragon moon, neon pink glowing text, sparkles and clouds in every section, dragon cursors.
  * @author ad0rkableg33k
- * @version 2.1.0
+ * @version 2.2.0
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Give+You+Glory&family=Bowlby+One+SC&family=Staatliches&family=Swanky+and+Moo+Moo&display=swap");
@@ -17,6 +17,7 @@
    Cinzel, Creepster, Fruktur, Give You Glory, Inter, Lexend, Nunito,
    Pirata One, Poppins, Quicksand, Space Grotesk, Staatliches,
    Swanky and Moo Moo
+   Colors: any hex code, like #63c7c4
    Glow: 0 = off, 1 = default, 2 = double
    ============================================================ */
 :root {
@@ -29,6 +30,14 @@
   --set-font-dm: "Give You Glory";     /* messages and names in DMs */
   --set-font-channels: "Give You Glory";
   --set-font-links: "Give You Glory";
+  --set-color-text: #ff4fd8;  /* menus, buttons, everything else */
+  --set-color-header: #ff7be9;
+  --set-color-chat: #ff4fd8;  /* messages in servers */
+  --set-color-dm: #ff4fd8;  /* messages and names in DMs */
+  --set-color-channels: #e48ad6;  /* channel names */
+  --set-color-links: #ff9ae8;
+  --set-color-sub: #e48ad6;  /* -# subtext */
+  --set-color-glow: #ff2ec8;  /* glow around the letters */
   --set-glow-text: 1;
   --set-glow-links: 1;                 /* links and channel names */
 }
@@ -415,8 +424,8 @@ body::after {
   --font-h2: var(--set-font-h2), "Impact", sans-serif;
   --font-h3: var(--set-font-h3), "BBH Sans Bogle", sans-serif;
   --font-sub: var(--set-font-sub), cursive;
-  --wyrm-text-glow: 0 0 calc(var(--set-glow-text) * 6px) rgba(255, 46, 200, calc(var(--set-glow-text) * 0.85)), 0 0 calc(var(--set-glow-text) * 16px) rgba(255, 46, 200, calc(var(--set-glow-text) * 0.35));
-  --wyrm-head-glow: 0 0 calc(var(--set-glow-text) * 8px) rgba(255, 46, 200, calc(var(--set-glow-text) * 0.95)), 0 0 calc(var(--set-glow-text) * 22px) rgba(255, 46, 200, calc(var(--set-glow-text) * 0.55));
+  --wyrm-text-glow: 0 0 calc(var(--set-glow-text) * 6px) color-mix(in srgb, var(--set-color-glow) calc(var(--set-glow-text) * 85%), transparent), 0 0 calc(var(--set-glow-text) * 16px) color-mix(in srgb, var(--set-color-glow) calc(var(--set-glow-text) * 35%), transparent);
+  --wyrm-head-glow: 0 0 calc(var(--set-glow-text) * 8px) color-mix(in srgb, var(--set-color-glow) calc(var(--set-glow-text) * 95%), transparent), 0 0 calc(var(--set-glow-text) * 22px) color-mix(in srgb, var(--set-color-glow) calc(var(--set-glow-text) * 55%), transparent);
 }
 [class*="messageContent_"] { font-family: var(--set-font-chat), cursive !important; }
 body:has([class*="privateChannels_"]) [class*="messageContent_"],
@@ -427,5 +436,22 @@ body:has([class*="privateChannels_"]) [class*="messageContent_"],
 a, a *, [class*="markup_"] a { font-family: var(--set-font-links), cursive !important; }
 a, a *, [class*="markup_"] a,
 [class*="sidebar_"] *, [class*="members_"] *, [class*="title_"] {
-  text-shadow: 0 0 calc(var(--set-glow-links) * 6px) rgba(255, 46, 200, calc(var(--set-glow-links) * 0.85)), 0 0 calc(var(--set-glow-links) * 16px) rgba(255, 46, 200, calc(var(--set-glow-links) * 0.35));
+  text-shadow: 0 0 calc(var(--set-glow-links) * 6px) color-mix(in srgb, var(--set-color-glow) calc(var(--set-glow-links) * 85%), transparent), 0 0 calc(var(--set-glow-links) * 16px) color-mix(in srgb, var(--set-color-glow) calc(var(--set-glow-links) * 35%), transparent);
 }
+
+/* ---------- colors from YOUR SETTINGS ---------- */
+.theme-dark, .theme-light, .visual-refresh, :root {
+  --wyrm-text: var(--set-color-text);
+  --wyrm-header: var(--set-color-header);
+  --wyrm-link: var(--set-color-links);
+  --channels-default: var(--set-color-channels);
+}
+[class*="messageContent_"]:not([class*="isSending"]):not([class*="isFailed"]) { color: var(--set-color-chat) !important; }
+body:has([class*="privateChannels_"]) [class*="messageContent_"]:not([class*="isSending"]):not([class*="isFailed"]),
+[class*="privateChannels_"] [class*="name_"] { color: var(--set-color-dm) !important; }
+[class*="containerDefault_"] [class*="name_"],
+[class*="modeMuted_"] [class*="name_"] { color: var(--set-color-channels) !important; }
+[class*="modeSelected_"] [class*="name_"],
+[class*="modeUnread_"] [class*="name_"] { color: var(--set-color-text) !important; }
+[class*="markup_"] a { color: var(--set-color-links) !important; }
+[class*="markup_"] [class*="subtext"], [class*="markup_"] small, [class*="subtext_"] { color: var(--set-color-sub) !important; }

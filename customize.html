@@ -345,6 +345,7 @@
   section.install p a, section.install li a { color: var(--pink-bright); }
 
   input[type=text] { flex: 1; min-width: 0; background: #130810; color: #f4d8ee; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.45rem; font: inherit; }
+  input[type=color] { display: block; width: 100%; height: 2.3rem; padding: 2px; background: #130810; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; cursor: pointer; }
   select, input[type=range] { width: 100%; accent-color: #14b8b0; }
   select { background: #130810; color: #f4d8ee; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.45rem; font: inherit; }
   label { display: block; font-size: 0.85rem; color: #c9a8bd; margin-bottom: 0.8rem; }
@@ -356,7 +357,7 @@
 <body>
 <header>
   <h1>Customize</h1>
-  <p>Pick fonts, set the glow, download your version of <span id="theme-name">Abyssal Ray</span>. <a href="./" style="color:#5ff5e8">Back to all themes</a></p>
+  <p>Pick fonts and colors, set the glow, download your version of <span id="theme-name">Abyssal Ray</span>. <a href="./" style="color:#5ff5e8">Back to all themes</a></p>
 </header>
 <main>
   <div class="grid">
@@ -375,22 +376,22 @@
       </div>
       <p id="status" role="status">Loading theme…</p>
     </form>
-    <div class="card ray">
+    <div class="card ray" style="position:sticky;top:1rem;align-self:start">
       <h2 style="margin-bottom:1rem">Preview</h2>
       <div id="preview">
         <div id="side">
-          <div data-font="channels" data-glow="links"># welcome<br># rules<br># the-fam</div>
-          <br><div data-font="dm">@ a friend</div>
+          <div data-font="channels" data-color="channels" data-glow="links"># welcome<br># rules<br># the-fam</div>
+          <br><div data-font="dm" data-color="dm">@ a friend</div>
         </div>
         <div id="main">
-          <div data-font="header h1" data-glow="text" data-head style="font-size:1.8rem"># Big header</div>
-          <div data-font="header h2" data-glow="text" data-head style="font-size:1.4rem">## Medium header</div>
-          <div data-font="header h3" data-glow="text" data-head style="font-size:1.15rem">### Small header</div>
-          <p data-font="chat" data-glow="text">A message in a server. The void has wings now.</p>
-          <p data-font="links" data-glow="links" data-link style="text-decoration:underline">a-link-you-should-not-click.example</p>
-          <p data-font="dm" data-glow="text">A message in your DMs. Very private. Very fake.</p>
-          <p data-font="regular" data-glow="text">Menus, buttons and everything else.</p>
-          <p data-font="sub regular" data-glow="text" data-dim style="font-size:0.85rem">smaller -# subtext</p>
+          <div data-font="header h1" data-glow="text" data-color="header" style="font-size:1.8rem"># Big header</div>
+          <div data-font="header h2" data-glow="text" data-color="header" style="font-size:1.4rem">## Medium header</div>
+          <div data-font="header h3" data-glow="text" data-color="header" style="font-size:1.15rem">### Small header</div>
+          <p data-font="chat" data-color="chat" data-glow="text">A message in a server. The void has wings now.</p>
+          <p data-font="links" data-color="links" data-glow="links" style="text-decoration:underline">a-link-you-should-not-click.example</p>
+          <p data-font="dm" data-color="dm" data-glow="text">A message in your DMs. Very private. Very fake.</p>
+          <p data-font="regular" data-color="text" data-glow="text">Menus, buttons and everything else.</p>
+          <p data-font="sub regular" data-color="sub" data-glow="text" style="font-size:0.85rem">smaller -# subtext</p>
         </div>
       </div>
       <p class="cursor-note">A mock-up, not real Discord. Close, not exact.</p>
@@ -402,13 +403,11 @@
 (function () {
   var themes = {
     'abyssal-ray': { name: 'Abyssal Ray', card: 'ray', max: 5,
-      text: '#6fb8b8', head: '#4bbfb8', link: '#7aaed4', dim: '#5f9aa6',
       side: '#0c1232', main: 'linear-gradient(135deg, #0b2450, #1d1850 55%, #0d3a48)',
-      glow: function (g) { return '0 0 ' + (g * 3) + 'px rgba(160,215,255,' + Math.min(1, g * 0.4) + ')'; } },
+      glow: [[3, 40]] },
     'dragon-theme': { name: 'Amethyst Wyrm', card: 'dragon', max: 2,
-      text: '#ff4fd8', head: '#ff7be9', link: '#ff9ae8', dim: '#e48ad6',
       side: '#1a0b2b', main: 'linear-gradient(135deg, #052f4d, #401148 55%, #4a2a4f)',
-      glow: function (g) { return '0 0 ' + (g * 6) + 'px rgba(255,46,200,' + Math.min(1, g * 0.85) + '), 0 0 ' + (g * 16) + 'px rgba(255,46,200,' + Math.min(1, g * 0.35) + ')'; } }
+      glow: [[6, 85], [16, 35]] }
   };
   var id = new URLSearchParams(location.search).get('theme');
   if (!Object.prototype.hasOwnProperty.call(themes, id)) id = 'abyssal-ray';
@@ -416,15 +415,11 @@
   var file = 'themes/' + id + '.theme.css';
   document.getElementById('theme-name').textContent = theme.name;
   document.querySelectorAll('.card').forEach(function (card) { card.className = 'card ' + theme.card; });
-  document.getElementById('preview').style.color = theme.text;
   document.getElementById('side').style.background = theme.side;
-  document.getElementById('side').style.color = theme.dim;
   document.getElementById('main').style.background = theme.main;
-  [['head', theme.head], ['link', theme.link], ['dim', theme.dim]].forEach(function (pair) {
-    document.querySelectorAll('#preview [data-' + pair[0] + ']').forEach(function (el) { el.style.color = pair[1]; });
-  });
   var fonts = ['Atkinson Hyperlegible','BBH Bogle','Bowlby One SC','Cinzel','Creepster','Fruktur','Give You Glory','Inter','Lexend','Nunito','Pirata One','Poppins','Quicksand','Space Grotesk','Staatliches','Swanky and Moo Moo'];
   var fontRows = [['regular','Regular font'],['header','Header font'],['h1','# header font'],['h2','## header font'],['h3','### header font'],['sub','-# subtext font'],['chat','Server chat text'],['dm','DMs'],['channels','Channel names'],['links','Links']];
+  var colorRows = [['text','Regular text color'],['header','Header color'],['chat','Server chat color'],['dm','DM color'],['channels','Channel name color'],['links','Link color'],['sub','-# subtext color'],['glow','Glow color']];
   var glowRows = [['text','Text glow'],['links','Link and channel name glow']];
   var form = document.getElementById('form'), controls = document.getElementById('controls');
   var button = document.getElementById('download'), status = document.getElementById('status');
@@ -493,6 +488,15 @@
       fonts.forEach(function (f) { s.add(new Option(f, f, f === def, f === def)); });
       add(row[1], s);
     });
+    colorRows.forEach(function (row) {
+      var value = read('color-' + row[0]);
+      if (!value) return;
+      var input = document.createElement('input');
+      input.type = 'color';
+      input.name = 'color-' + row[0];
+      input.defaultValue = value.toLowerCase();
+      add(row[1], input);
+    });
     var defStyle = read('header-style');
     if (defStyle) {
     var st = document.createElement('select');
@@ -522,9 +526,15 @@
       el.hidden = !v['font-' + h];
     });
     document.querySelector('[data-font="header h1"]').textContent = v['font-h1'] ? '# Big header' : 'Server header';
+    document.querySelectorAll('[data-color]').forEach(function (el) {
+      el.style.color = v['color-' + el.dataset.color].value;
+    });
     document.querySelectorAll('[data-glow]').forEach(function (el) {
       var g = +v['glow-' + el.dataset.glow].value;
-      el.style.textShadow = g ? theme.glow(g) : 'none';
+      var glow = v['color-glow'].value;
+      el.style.textShadow = g ? theme.glow.map(function (l) {
+        return '0 0 ' + (g * l[0]) + 'px color-mix(in srgb, ' + glow + ' ' + Math.min(100, g * l[1]) + '%, transparent)';
+      }).join(', ') : 'none';
     });
   }
   function output() {
