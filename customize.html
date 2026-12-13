@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customize | DiscordThemes</title>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bowlby+One+SC&amp;family=Cinzel:wght@400;700&amp;family=Creepster&amp;family=Fruktur:ital@0;1&amp;family=Give+You+Glory&amp;family=Inter:wght@400;700&amp;family=Lexend:wght@400;700&amp;family=Nunito:wght@400;700&amp;family=Pirata+One&amp;family=Poppins:wght@400;700&amp;family=Quicksand:wght@400;700&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Staatliches&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050003;
+    --black-soft: #0e0309;
+    --pink: #ff1fa0;
+    --pink-bright: #ff5fc4;
+    --magenta: #c400c4;
+    --purple: #b967ff;
+    --green: #39ff14;
+    --red: #ff1414;
+    --teal: #2de2d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 20% 10%, rgba(196,0,196,0.15), transparent 50%),
+                radial-gradient(circle at 80% 90%, rgba(255,31,160,0.1), transparent 50%),
+                var(--black);
+    color: #f4d8ee;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    text-align: center;
+    padding: 4rem 1.5rem 2.5rem;
+  }
+  header h1 {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    letter-spacing: 2px;
+    margin: 0;
+    color: var(--pink-bright);
+    text-shadow: 0 0 8px var(--pink), 0 0 22px var(--magenta), 0 0 40px var(--magenta);
+  }
+  header p {
+    color: #d6a8c8;
+    max-width: 34rem;
+    margin: 1rem auto 0;
+    font-size: 1.05rem;
+  }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
+    margin-bottom: 3.5rem;
+  }
+  .card {
+    background: var(--black-soft);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover { transform: translateY(-4px); }
+
+  /* screenshot preview */
+  .shot {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+    cursor: zoom-in;
+    position: relative;
+    aspect-ratio: 16 / 10;
+  }
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .shot:hover img { transform: scale(1.04); }
+  .shot::after {
+    content: "click to enlarge";
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(0,0,0,0.75);
+    color: #f4d8ee;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .shot:hover::after, .shot:focus-visible::after { opacity: 1; }
+  .shot:focus-visible { outline: 2px solid var(--pink-bright); outline-offset: 2px; }
+
+  .swatch {
+    height: 10px;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+  }
+  .swatch.pink { background: linear-gradient(90deg, var(--pink), var(--magenta)); box-shadow: 0 0 12px var(--pink); }
+  .swatch.green { background: linear-gradient(90deg, var(--green), var(--purple)); box-shadow: 0 0 12px var(--green); }
+  .swatch.red { background: linear-gradient(90deg, var(--red), #4d0000); box-shadow: 0 0 12px var(--red); }
+  .swatch.pinkgreen { background: linear-gradient(90deg, var(--pink), var(--green)); box-shadow: 0 0 12px var(--pink); }
+  .swatch.dragon { background: linear-gradient(90deg, var(--purple), var(--teal), var(--pink)); box-shadow: 0 0 12px var(--purple); }
+  .swatch.bat { background: linear-gradient(90deg, var(--purple), var(--green)); box-shadow: 0 0 12px var(--purple); }
+  .swatch.hex { background: linear-gradient(90deg, var(--teal), var(--purple), var(--green)); box-shadow: 0 0 12px var(--teal); }
+  .swatch.sorrow { background: linear-gradient(90deg, #1b2a8a, var(--red)); box-shadow: 0 0 12px var(--red); }
+  .swatch.onair { background: linear-gradient(90deg, #ffffff, var(--red)); box-shadow: 0 0 12px var(--red); }
+  .swatch.ray { background: linear-gradient(90deg, #5b45c9, #0a7be0, #14b8b0); box-shadow: 0 0 12px #0a7be0; }
+
+  .card h2 {
+    font-family: 'Creepster', cursive;
+    letter-spacing: 1px;
+    font-size: 1.6rem;
+    margin: 0 0 0.5rem;
+  }
+  .card.pink h2 { color: var(--pink-bright); text-shadow: 0 0 6px var(--pink); }
+  .card.green h2 { color: var(--green); text-shadow: 0 0 6px var(--green); }
+  .card.red h2 { color: var(--red); text-shadow: 0 0 6px var(--red); }
+  .card.pinkgreen h2 { color: var(--pink-bright); text-shadow: 0 0 6px var(--pink), 0 0 14px var(--green); }
+  .card.dragon h2 { color: var(--purple); text-shadow: 0 0 6px var(--purple), 0 0 14px var(--teal); }
+  .card.bat h2 { color: var(--purple); text-shadow: 0 0 6px var(--purple), 0 0 14px var(--green); }
+  .card.hex h2 { color: var(--teal); text-shadow: 0 0 6px var(--teal), 0 0 14px var(--purple); }
+  .card.sorrow h2 { color: #ff4d4d; text-shadow: 0 0 6px var(--red), 0 0 14px #2a3fd6; }
+  .card.onair h2 { color: #fff; text-shadow: 0 0 6px var(--red), 0 0 14px var(--red); }
+  .card.ray h2 { color: #5ff5e8; text-shadow: 0 0 6px #0a7be0, 0 0 14px #6d6af0; }
+  .card p { color: #c9a8bd; font-size: 0.92rem; flex: 1; margin-top: 0; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+  .btn {
+    display: inline-block;
+    padding: 0.65rem 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #fff;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover { transform: scale(1.03); }
+  .btn.alt {
+    background: transparent !important;
+    border: 1px solid currentColor;
+    box-shadow: none !important;
+  }
+  .card.pink .btn { background: linear-gradient(135deg, var(--pink), var(--magenta)); box-shadow: 0 0 8px var(--pink); }
+  .card.green .btn { background: linear-gradient(135deg, var(--green), var(--purple)); box-shadow: 0 0 8px var(--green); color: #05130a;}
+  .card.red .btn { background: linear-gradient(135deg, var(--red), #4d0000); box-shadow: 0 0 8px var(--red); }
+  .card.pinkgreen .btn { background: linear-gradient(135deg, var(--pink), var(--green)); box-shadow: 0 0 8px var(--pink); }
+  .card.dragon .btn { background: linear-gradient(135deg, var(--purple), var(--teal)); box-shadow: 0 0 8px var(--purple); color: #07040f; }
+  .card.bat .btn { background: linear-gradient(135deg, var(--purple), var(--green)); box-shadow: 0 0 8px var(--purple); color: #07040f; }
+  .card.hex .btn { background: linear-gradient(135deg, var(--teal), var(--purple)); box-shadow: 0 0 8px var(--teal); color: #05080c; }
+  .card.sorrow .btn { background: linear-gradient(135deg, #2a3fd6, var(--red)); box-shadow: 0 0 8px var(--red); }
+  .card.onair .btn { background: linear-gradient(135deg, #ffffff, var(--red)); box-shadow: 0 0 8px var(--red); color: #1a0000; }
+  .card.ray .btn { background: linear-gradient(135deg, #6d6af0, #14b8b0); box-shadow: 0 0 8px #0a7be0; color: #050b22; }
+  .card.pink .btn.alt { color: var(--pink-bright); }
+  .card.green .btn.alt { color: var(--green); }
+  .card.red .btn.alt { color: var(--red); }
+  .card.pinkgreen .btn.alt { color: var(--pink-bright); }
+  .card.dragon .btn.alt { color: var(--purple); }
+  .card.bat .btn.alt { color: var(--purple); }
+  .card.hex .btn.alt { color: var(--teal); }
+  .card.sorrow .btn.alt { color: #ff4d4d; }
+  .card.onair .btn.alt { color: #fff; }
+  .card.ray .btn.alt { color: #5ff5e8; }
+  .card.pink .btn:hover { box-shadow: 0 0 16px var(--pink), 0 0 30px var(--magenta); }
+  .card.green .btn:hover { box-shadow: 0 0 16px var(--green), 0 0 30px var(--purple); }
+  .card.red .btn:hover { box-shadow: 0 0 16px var(--red); }
+  .card.pinkgreen .btn:hover { box-shadow: 0 0 16px var(--pink), 0 0 30px var(--green); }
+  .card.dragon .btn:hover { box-shadow: 0 0 16px var(--purple), 0 0 30px var(--teal); }
+  .card.bat .btn:hover { box-shadow: 0 0 16px var(--purple), 0 0 30px var(--green); }
+  .card.hex .btn:hover { box-shadow: 0 0 16px var(--teal), 0 0 30px var(--purple); }
+  .card.sorrow .btn:hover { box-shadow: 0 0 16px var(--red), 0 0 30px #2a3fd6; }
+  .card.onair .btn:hover { box-shadow: 0 0 16px var(--red), 0 0 30px var(--red); }
+  .card.ray .btn:hover { box-shadow: 0 0 16px #0a7be0, 0 0 30px #14b8b0; }
+  .card .btn.alt:hover { box-shadow: 0 0 10px currentColor !important; }
+
+  /* cursors */
+  .cursor-strip {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 0.85rem;
+    margin-bottom: 0.9rem;
+  }
+  .cursor-strip .label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9d7c90;
+    margin-bottom: 0.5rem;
+  }
+  .cursor-strip .label a { color: var(--pink-bright); text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+  .cursor-row { display: flex; gap: 0.6rem; }
+  .cur {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.25rem 0.4rem;
+    background: #130810;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    text-decoration: none;
+    color: #c9a8bd;
+    font-size: 0.72rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cur img { width: 48px; height: 48px; image-rendering: pixelated; object-fit: contain; }
+  .cur:hover, .cur:focus-visible { border-color: var(--pink-bright); box-shadow: 0 0 10px rgba(255,31,160,0.45); color: #fff; }
+  .cursor-note { font-size: 0.75rem; color: #8f7083; margin: 0.5rem 0 0; }
+
+  section.packs {
+    background: var(--black-soft);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-bottom: 3.5rem;
+  }
+  section.packs h2 {
+    font-family: 'Creepster', cursive;
+    color: var(--purple);
+    text-shadow: 0 0 6px var(--purple), 0 0 14px var(--teal);
+    letter-spacing: 1px;
+    margin: 0 0 0.25rem;
+    font-size: 1.9rem;
+  }
+  section.packs > p { color: #c9a8bd; margin: 0 0 1.5rem; font-size: 0.95rem; }
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .pack {
+    background: #130810;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .pack h3 { margin: 0; font-size: 1rem; font-weight: 600; color: #f4d8ee; }
+  .pack .cursor-row { gap: 0.4rem; }
+  .pack .cur { background: #0b0409; }
+  .pack .btn { text-align: center; font-size: 0.85rem; padding: 0.55rem 1rem; background: linear-gradient(135deg, var(--purple), var(--teal)); box-shadow: 0 0 8px var(--purple); color: #07040f; }
+  .pack .btn:hover { box-shadow: 0 0 16px var(--purple), 0 0 30px var(--teal); }
+  .pack-all { text-align: center; }
+  .pack-all .btn { background: linear-gradient(135deg, var(--pink), var(--magenta)); box-shadow: 0 0 8px var(--pink); font-size: 1rem; padding: 0.8rem 1.6rem; }
+  .pack-all .btn:hover { box-shadow: 0 0 16px var(--pink), 0 0 30px var(--magenta); }
+  .pack-all small { display: block; margin-top: 0.6rem; color: #8f7083; font-size: 0.78rem; }
+
+  /* lightbox */
+  dialog.lightbox {
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    background: var(--black);
+    padding: 0;
+    max-width: min(96vw, 1400px);
+    max-height: 94vh;
+    overflow: hidden;
+  }
+  dialog.lightbox::backdrop { background: rgba(0,0,0,0.88); }
+  dialog.lightbox img { display: block; max-width: 100%; max-height: 90vh; margin: 0 auto; }
+  dialog.lightbox form { position: absolute; top: 8px; right: 8px; margin: 0; }
+  dialog.lightbox button {
+    background: rgba(0,0,0,0.8);
+    color: #f4d8ee;
+    border: 1px solid var(--magenta);
+    border-radius: 999px;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  dialog.lightbox p {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #c9a8bd;
+  }
+
+  section.install {
+    background: var(--black-soft);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 2rem;
+  }
+  section.install h2 {
+    font-family: 'Creepster', cursive;
+    color: var(--pink-bright);
+    text-shadow: 0 0 6px var(--pink);
+    letter-spacing: 1px;
+    margin-top: 0;
+  }
+  section.install h3 {
+    font-family: 'Creepster', cursive;
+    color: var(--purple);
+    text-shadow: 0 0 6px var(--purple);
+    letter-spacing: 1px;
+    margin: 1.75rem 0 0.5rem;
+  }
+  ul { padding-left: 1.25rem; }
+  ul li { margin-bottom: 0.6rem; }
+  ol { padding-left: 1.25rem; }
+  ol li { margin-bottom: 0.6rem; }
+  code {
+    background: #1c0616;
+    border: 1px solid var(--magenta);
+    color: var(--pink-bright);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.88rem;
+  }
+  footer {
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+    color: #7a5c6e;
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--pink-bright); }
+  section.install p a, section.install li a { color: var(--pink-bright); }
+
+  select, input[type=range] { width: 100%; accent-color: #14b8b0; }
+  select { background: #130810; color: #f4d8ee; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.45rem; font: inherit; }
+  label { display: block; font-size: 0.85rem; color: #c9a8bd; margin-bottom: 0.8rem; }
+  #preview { display: flex; border-radius: 10px; overflow: hidden; background: #111a42; color: #6fb8b8; min-height: 100%; }
+  #side { width: 34%; background: #0c1232; padding: 1rem 0.75rem; color: #5f9aa6; }
+  #main { flex: 1; padding: 1rem; background: linear-gradient(135deg, #0b2450, #1d1850 55%, #0d3a48); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Customize</h1>
+  <p>Pick fonts, set the glow, download your version of Abyssal Ray. <a href="./" style="color:#5ff5e8">Back to all themes</a></p>
+</header>
+<main>
+  <div class="grid">
+    <form class="card ray" id="form">
+      <h2>Settings</h2>
+      <div id="controls"></div>
+      <div class="actions">
+        <button class="btn" type="button" id="download" disabled style="border:0;cursor:pointer;font-family:inherit">Download my version</button>
+        <button class="btn alt" type="reset" style="cursor:pointer;font-family:inherit">Reset to default</button>
+      </div>
+      <p id="status" role="status">Loading theme…</p>
+    </form>
+    <div class="card ray">
+      <h2 style="margin-bottom:1rem">Preview</h2>
+      <div id="preview">
+        <div id="side">
+          <div data-font="channels" data-glow="links"># welcome<br># rules<br># the-fam</div>
+          <br><div data-font="dm">@ a friend</div>
+        </div>
+        <div id="main">
+          <div data-font="header" data-glow="text" style="font-size:1.8rem;color:#4bbfb8">Server header</div>
+          <p data-font="chat" data-glow="text">A message in a server. The void has wings now.</p>
+          <p data-font="links" data-glow="links" style="color:#7aaed4;text-decoration:underline">a-link-you-should-not-click.example</p>
+          <p data-font="dm" data-glow="text">A message in your DMs. Very private. Very fake.</p>
+          <p data-font="regular" data-glow="text">Menus, buttons and everything else.</p>
+          <p data-font="regular" data-glow="text" style="font-size:0.75rem;color:#5f9aa6">smaller -# subtext</p>
+        </div>
+      </div>
+      <p class="cursor-note">A mock-up, not real Discord. Close, not exact.</p>
+    </div>
+  </div>
+</main>
+<footer>made with 🖤 by <a href="https://github.com/ad0rkableg33k">ad0rkableg33k</a></footer>
+<script>
+(function () {
+  var file = 'themes/abyssal-ray.theme.css';
+  var fonts = ['Atkinson Hyperlegible','Bowlby One SC','Cinzel','Creepster','Fruktur','Give You Glory','Inter','Lexend','Nunito','Pirata One','Poppins','Quicksand','Space Grotesk','Staatliches'];
+  var fontRows = [['regular','Regular font'],['header','Header font'],['chat','Server chat text'],['dm','DMs'],['channels','Channel names'],['links','Links']];
+  var glowRows = [['text','Text glow'],['links','Link and channel name glow']];
+  var form = document.getElementById('form'), controls = document.getElementById('controls');
+  var button = document.getElementById('download'), status = document.getElementById('status');
+  var css = '';
+
+  function read(name) {
+    var m = css.match(new RegExp('--set-' + name + ':\\s*([^;]+);'));
+    return m ? m[1].replace(/"/g, '').trim() : '';
+  }
+  function add(text, el) {
+    var label = document.createElement('label');
+    label.textContent = text;
+    label.appendChild(el);
+    controls.appendChild(label);
+  }
+  function build() {
+    fontRows.forEach(function (row) {
+      var s = document.createElement('select'), def = read('font-' + row[0]);
+      s.name = 'font-' + row[0];
+      fonts.forEach(function (f) { s.add(new Option(f, f, f === def, f === def)); });
+      add(row[1], s);
+    });
+    var st = document.createElement('select'), defStyle = read('header-style');
+    st.name = 'header-style';
+    ['italic','normal'].forEach(function (v) { st.add(new Option(v, v, v === defStyle, v === defStyle)); });
+    add('Header style', st);
+    glowRows.forEach(function (row) {
+      var r = document.createElement('input');
+      r.type = 'range'; r.min = 0; r.max = 5; r.step = 0.5;
+      r.name = 'glow-' + row[0];
+      r.defaultValue = read('glow-' + row[0]);
+      add(row[1] + ' (left is off)', r);
+    });
+  }
+  function paint() {
+    var v = form.elements;
+    document.querySelectorAll('[data-font]').forEach(function (el) {
+      el.style.fontFamily = '"' + v['font-' + el.dataset.font].value + '", sans-serif';
+      if (el.dataset.font === 'header') el.style.fontStyle = v['header-style'].value;
+    });
+    document.querySelectorAll('[data-glow]').forEach(function (el) {
+      var g = +v['glow-' + el.dataset.glow].value;
+      el.style.textShadow = g ? '0 0 ' + (g * 3) + 'px rgba(160,215,255,' + Math.min(1, g * 0.4) + ')' : 'none';
+    });
+  }
+  function output() {
+    var out = css;
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      var value = el.name.indexOf('font-') === 0 ? '"' + el.value + '"' : el.value;
+      out = out.replace(new RegExp('(--set-' + el.name + ':\\s*)[^;]+;'), '$1' + value + ';');
+    });
+    return out;
+  }
+
+  form.addEventListener('input', paint);
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  form.addEventListener('reset', function () { setTimeout(paint, 0); });
+  button.addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([output()], { type: 'text/css' }));
+    a.download = 'abyssal-ray.theme.css';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  fetch(file, { cache: 'no-cache' }).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  }).then(function (text) {
+    css = text; build(); paint();
+    button.disabled = false; status.textContent = '';
+  }).catch(function () {
+    status.textContent = 'Could not load the theme. Refresh, or use the plain download on the main page.';
+  });
+})();
+</script>
+</body>
+</html>
