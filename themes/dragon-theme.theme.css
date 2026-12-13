@@ -2,13 +2,37 @@
  * @name Amethyst Wyrm
  * @description Purple/teal/magenta dragon theme. Night sky with a dragon moon, neon pink glowing text, sparkles and clouds in every section, dragon cursors.
  * @author ad0rkableg33k
- * @version 2.0.2
+ * @version 2.1.0
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Give+You+Glory&family=Bowlby+One+SC&family=Staatliches&family=Swanky+and+Moo+Moo&display=swap");
 /* BBH Bogle: imported on its own so a name mismatch can't break the other fonts */
 @import url("https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=BBH+Sans+Bogle&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bowlby+One+SC&family=Cinzel:wght@400;700&family=Creepster&family=Fruktur:ital@0;1&family=Give+You+Glory&family=Inter:wght@400;700&family=Lexend:wght@400;700&family=Nunito:wght@400;700&family=Pirata+One&family=Poppins:wght@400;700&family=Quicksand:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Staatliches&display=swap");
+
+/* =====================  YOUR SETTINGS  =====================
+   Change the values, save the file, then Ctrl+R / Cmd+R.
+   Fonts to pick from: Atkinson Hyperlegible, BBH Bogle, Bowlby One SC,
+   Cinzel, Creepster, Fruktur, Give You Glory, Inter, Lexend, Nunito,
+   Pirata One, Poppins, Quicksand, Space Grotesk, Staatliches,
+   Swanky and Moo Moo
+   Glow: 0 = off, 1 = default, 2 = double
+   ============================================================ */
+:root {
+  --set-font-regular: "Give You Glory";
+  --set-font-h1: "Bowlby One SC";      /* # headers */
+  --set-font-h2: "Staatliches";        /* ## headers */
+  --set-font-h3: "BBH Bogle";          /* ### headers */
+  --set-font-sub: "Swanky and Moo Moo"; /* -# subtext */
+  --set-font-chat: "Give You Glory";   /* messages in servers */
+  --set-font-dm: "Give You Glory";     /* messages and names in DMs */
+  --set-font-channels: "Give You Glory";
+  --set-font-links: "Give You Glory";
+  --set-glow-text: 1;
+  --set-glow-links: 1;                 /* links and channel names */
+}
+/* ===================  END OF SETTINGS  =================== */
 
 /* ---------- dragon cursors (embedded, 64x64, no hosting needed) ---------- */
 :root {
@@ -380,4 +404,28 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   html::before { animation: none; opacity: 0.8; }
   body::after { display: none; }
+}
+
+/* ---------- wiring for YOUR SETTINGS (no need to edit below) ---------- */
+:root {
+  --font-primary: var(--set-font-regular), cursive;
+  --font-display: var(--set-font-regular), cursive;
+  --font-headline: var(--set-font-regular), cursive;
+  --font-h1: var(--set-font-h1), "Impact", sans-serif;
+  --font-h2: var(--set-font-h2), "Impact", sans-serif;
+  --font-h3: var(--set-font-h3), "BBH Sans Bogle", sans-serif;
+  --font-sub: var(--set-font-sub), cursive;
+  --wyrm-text-glow: 0 0 calc(var(--set-glow-text) * 6px) rgba(255, 46, 200, calc(var(--set-glow-text) * 0.85)), 0 0 calc(var(--set-glow-text) * 16px) rgba(255, 46, 200, calc(var(--set-glow-text) * 0.35));
+  --wyrm-head-glow: 0 0 calc(var(--set-glow-text) * 8px) rgba(255, 46, 200, calc(var(--set-glow-text) * 0.95)), 0 0 calc(var(--set-glow-text) * 22px) rgba(255, 46, 200, calc(var(--set-glow-text) * 0.55));
+}
+[class*="messageContent_"] { font-family: var(--set-font-chat), cursive !important; }
+body:has([class*="privateChannels_"]) [class*="messageContent_"],
+[class*="privateChannels_"] * { font-family: var(--set-font-dm), cursive !important; }
+[class*="containerDefault_"] [class*="name_"],
+[class*="channel_"] [class*="name_"],
+[class*="title_"] [class*="title"] { font-family: var(--set-font-channels), cursive !important; }
+a, a *, [class*="markup_"] a { font-family: var(--set-font-links), cursive !important; }
+a, a *, [class*="markup_"] a,
+[class*="sidebar_"] *, [class*="members_"] *, [class*="title_"] {
+  text-shadow: 0 0 calc(var(--set-glow-links) * 6px) rgba(255, 46, 200, calc(var(--set-glow-links) * 0.85)), 0 0 calc(var(--set-glow-links) * 16px) rgba(255, 46, 200, calc(var(--set-glow-links) * 0.35));
 }

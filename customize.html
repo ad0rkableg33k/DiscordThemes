@@ -6,6 +6,8 @@
 <title>Customize | DiscordThemes</title>
 <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bowlby+One+SC&amp;family=Cinzel:wght@400;700&amp;family=Creepster&amp;family=Fruktur:ital@0;1&amp;family=Give+You+Glory&amp;family=Inter:wght@400;700&amp;family=Lexend:wght@400;700&amp;family=Nunito:wght@400;700&amp;family=Pirata+One&amp;family=Poppins:wght@400;700&amp;family=Quicksand:wght@400;700&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Staatliches&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Swanky+and+Moo+Moo&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&amp;display=swap" rel="stylesheet">
 <style>
   :root {
     --black: #050003;
@@ -354,7 +356,7 @@
 <body>
 <header>
   <h1>Customize</h1>
-  <p>Pick fonts, set the glow, download your version of Abyssal Ray. <a href="./" style="color:#5ff5e8">Back to all themes</a></p>
+  <p>Pick fonts, set the glow, download your version of <span id="theme-name">Abyssal Ray</span>. <a href="./" style="color:#5ff5e8">Back to all themes</a></p>
 </header>
 <main>
   <div class="grid">
@@ -381,12 +383,14 @@
           <br><div data-font="dm">@ a friend</div>
         </div>
         <div id="main">
-          <div data-font="header" data-glow="text" style="font-size:1.8rem;color:#4bbfb8">Server header</div>
+          <div data-font="header h1" data-glow="text" data-head style="font-size:1.8rem"># Big header</div>
+          <div data-font="header h2" data-glow="text" data-head style="font-size:1.4rem">## Medium header</div>
+          <div data-font="header h3" data-glow="text" data-head style="font-size:1.15rem">### Small header</div>
           <p data-font="chat" data-glow="text">A message in a server. The void has wings now.</p>
-          <p data-font="links" data-glow="links" style="color:#7aaed4;text-decoration:underline">a-link-you-should-not-click.example</p>
+          <p data-font="links" data-glow="links" data-link style="text-decoration:underline">a-link-you-should-not-click.example</p>
           <p data-font="dm" data-glow="text">A message in your DMs. Very private. Very fake.</p>
           <p data-font="regular" data-glow="text">Menus, buttons and everything else.</p>
-          <p data-font="regular" data-glow="text" style="font-size:0.75rem;color:#5f9aa6">smaller -# subtext</p>
+          <p data-font="sub regular" data-glow="text" data-dim style="font-size:0.85rem">smaller -# subtext</p>
         </div>
       </div>
       <p class="cursor-note">A mock-up, not real Discord. Close, not exact.</p>
@@ -396,9 +400,31 @@
 <footer>made with 🖤 by <a href="https://github.com/ad0rkableg33k">ad0rkableg33k</a></footer>
 <script>
 (function () {
-  var file = 'themes/abyssal-ray.theme.css';
-  var fonts = ['Atkinson Hyperlegible','Bowlby One SC','Cinzel','Creepster','Fruktur','Give You Glory','Inter','Lexend','Nunito','Pirata One','Poppins','Quicksand','Space Grotesk','Staatliches'];
-  var fontRows = [['regular','Regular font'],['header','Header font'],['chat','Server chat text'],['dm','DMs'],['channels','Channel names'],['links','Links']];
+  var themes = {
+    'abyssal-ray': { name: 'Abyssal Ray', card: 'ray', max: 5,
+      text: '#6fb8b8', head: '#4bbfb8', link: '#7aaed4', dim: '#5f9aa6',
+      side: '#0c1232', main: 'linear-gradient(135deg, #0b2450, #1d1850 55%, #0d3a48)',
+      glow: function (g) { return '0 0 ' + (g * 3) + 'px rgba(160,215,255,' + Math.min(1, g * 0.4) + ')'; } },
+    'dragon-theme': { name: 'Amethyst Wyrm', card: 'dragon', max: 2,
+      text: '#ff4fd8', head: '#ff7be9', link: '#ff9ae8', dim: '#e48ad6',
+      side: '#1a0b2b', main: 'linear-gradient(135deg, #052f4d, #401148 55%, #4a2a4f)',
+      glow: function (g) { return '0 0 ' + (g * 6) + 'px rgba(255,46,200,' + Math.min(1, g * 0.85) + '), 0 0 ' + (g * 16) + 'px rgba(255,46,200,' + Math.min(1, g * 0.35) + ')'; } }
+  };
+  var id = new URLSearchParams(location.search).get('theme');
+  if (!Object.prototype.hasOwnProperty.call(themes, id)) id = 'abyssal-ray';
+  var theme = themes[id];
+  var file = 'themes/' + id + '.theme.css';
+  document.getElementById('theme-name').textContent = theme.name;
+  document.querySelectorAll('.card').forEach(function (card) { card.className = 'card ' + theme.card; });
+  document.getElementById('preview').style.color = theme.text;
+  document.getElementById('side').style.background = theme.side;
+  document.getElementById('side').style.color = theme.dim;
+  document.getElementById('main').style.background = theme.main;
+  [['head', theme.head], ['link', theme.link], ['dim', theme.dim]].forEach(function (pair) {
+    document.querySelectorAll('#preview [data-' + pair[0] + ']').forEach(function (el) { el.style.color = pair[1]; });
+  });
+  var fonts = ['Atkinson Hyperlegible','BBH Bogle','Bowlby One SC','Cinzel','Creepster','Fruktur','Give You Glory','Inter','Lexend','Nunito','Pirata One','Poppins','Quicksand','Space Grotesk','Staatliches','Swanky and Moo Moo'];
+  var fontRows = [['regular','Regular font'],['header','Header font'],['h1','# header font'],['h2','## header font'],['h3','### header font'],['sub','-# subtext font'],['chat','Server chat text'],['dm','DMs'],['channels','Channel names'],['links','Links']];
   var glowRows = [['text','Text glow'],['links','Link and channel name glow']];
   var form = document.getElementById('form'), controls = document.getElementById('controls');
   var button = document.getElementById('download'), status = document.getElementById('status');
@@ -458,17 +484,21 @@
   function build() {
     fontRows.forEach(function (row) {
       var s = document.createElement('select'), def = read('font-' + row[0]);
+      if (!def) return;
       s.name = 'font-' + row[0];
       fonts.forEach(function (f) { s.add(new Option(f, f, f === def, f === def)); });
       add(row[1], s);
     });
-    var st = document.createElement('select'), defStyle = read('header-style');
+    var defStyle = read('header-style');
+    if (defStyle) {
+    var st = document.createElement('select');
     st.name = 'header-style';
     ['italic','normal'].forEach(function (v) { st.add(new Option(v, v, v === defStyle, v === defStyle)); });
     add('Header style', st);
+    }
     glowRows.forEach(function (row) {
       var r = document.createElement('input');
-      r.type = 'range'; r.min = 0; r.max = 5; r.step = 0.5;
+      r.type = 'range'; r.min = 0; r.max = theme.max; r.step = theme.max > 2 ? 0.5 : 0.25;
       r.name = 'glow-' + row[0];
       r.defaultValue = read('glow-' + row[0]);
       add(row[1] + ' (left is off)', r);
@@ -477,12 +507,20 @@
   function paint() {
     var v = form.elements;
     document.querySelectorAll('[data-font]').forEach(function (el) {
-      el.style.fontFamily = '"' + v['font-' + el.dataset.font].value + '", sans-serif';
-      if (el.dataset.font === 'header') el.style.fontStyle = v['header-style'].value;
+      var key = el.dataset.font.split(' ').filter(function (k) { return v['font-' + k]; })[0];
+      el.hidden = !key;
+      if (!key) return;
+      el.style.fontFamily = '"' + v['font-' + key].value + '", sans-serif';
+      if (key === 'header') el.style.fontStyle = v['header-style'].value;
     });
+    ['h2', 'h3'].forEach(function (h) {
+      var el = document.querySelector('[data-font="header ' + h + '"]');
+      el.hidden = !v['font-' + h];
+    });
+    document.querySelector('[data-font="header h1"]').textContent = v['font-h1'] ? '# Big header' : 'Server header';
     document.querySelectorAll('[data-glow]').forEach(function (el) {
       var g = +v['glow-' + el.dataset.glow].value;
-      el.style.textShadow = g ? '0 0 ' + (g * 3) + 'px rgba(160,215,255,' + Math.min(1, g * 0.4) + ')' : 'none';
+      el.style.textShadow = g ? theme.glow(g) : 'none';
     });
   }
   function output() {
@@ -509,7 +547,7 @@
   button.addEventListener('click', function () {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([output()], { type: 'text/css' }));
-    a.download = 'abyssal-ray.theme.css';
+    a.download = id + '.theme.css';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });
