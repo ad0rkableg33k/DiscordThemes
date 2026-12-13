@@ -342,6 +342,7 @@
   footer a { color: var(--pink-bright); }
   section.install p a, section.install li a { color: var(--pink-bright); }
 
+  input[type=text] { flex: 1; min-width: 0; background: #130810; color: #f4d8ee; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.45rem; font: inherit; }
   select, input[type=range] { width: 100%; accent-color: #14b8b0; }
   select { background: #130810; color: #f4d8ee; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.45rem; font: inherit; }
   label { display: block; font-size: 0.85rem; color: #c9a8bd; margin-bottom: 0.8rem; }
@@ -359,6 +360,12 @@
   <div class="grid">
     <form class="card ray" id="form">
       <h2>Settings</h2>
+      <label for="own">Font not listed? Type any <a href="https://fonts.google.com" target="_blank" rel="noopener" style="color:#5ff5e8">Google Font</a> name</label>
+      <div style="display:flex;gap:0.6rem;margin-bottom:0.4rem">
+        <input id="own" type="text" placeholder="e.g. Comic Neue" autocomplete="off">
+        <button class="btn alt" type="button" id="add" disabled style="cursor:pointer;font-family:inherit">Add</button>
+      </div>
+      <p id="own-status" class="cursor-note" role="status" style="margin-bottom:1rem"></p>
       <div id="controls"></div>
       <div class="actions">
         <button class="btn" type="button" id="download" disabled style="border:0;cursor:pointer;font-family:inherit">Download my version</button>
@@ -396,6 +403,47 @@
   var form = document.getElementById('form'), controls = document.getElementById('controls');
   var button = document.getElementById('download'), status = document.getElementById('status');
   var css = '';
+  var own = document.getElementById('own'), addButton = document.getElementById('add');
+  var ownStatus = document.getElementById('own-status');
+  var added = {};
+
+  function lookUp(name) {
+    var base = 'https://fonts.googleapis.com/css2?family=' + name.replace(/ /g, '+');
+    var urls = [base + ':wght@400;700&display=swap', base + '&display=swap'];
+    function attempt(i) {
+      if (i >= urls.length) return Promise.resolve(null);
+      return fetch(urls[i]).then(function (r) { return r.ok ? urls[i] : attempt(i + 1); });
+    }
+    return attempt(0);
+  }
+  function addFont() {
+    var typed = own.value.trim().replace(/\s+/g, ' ');
+    if (!typed) return;
+    if (!/^[A-Za-z0-9 ]+$/.test(typed)) { ownStatus.textContent = 'Letters, numbers and spaces only.'; return; }
+    var known = fonts.filter(function (f) { return f.toLowerCase() === typed.toLowerCase(); })[0];
+    if (known) { ownStatus.textContent = known + ' is already in the dropdowns.'; return; }
+    var titled = typed.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+    var name = typed;
+    ownStatus.textContent = 'Looking…';
+    addButton.disabled = true;
+    lookUp(name).then(function (url) {
+      if (url || titled === typed) return url;
+      name = titled;
+      return lookUp(name);
+    }).then(function (url) {
+      if (!url) { ownStatus.textContent = 'Google Fonts has no "' + typed + '". Check the spelling and capitals.'; return; }
+      var link = document.createElement('link');
+      link.rel = 'stylesheet'; link.href = url;
+      document.head.appendChild(link);
+      added[name] = url;
+      fonts.push(name);
+      controls.querySelectorAll('select[name^="font-"]').forEach(function (s) { s.add(new Option(name, name)); });
+      ownStatus.textContent = 'Added ' + name + '. Pick it in any dropdown.';
+      own.value = '';
+    }).catch(function () {
+      ownStatus.textContent = 'Could not reach Google Fonts. Try again.';
+    }).then(function () { addButton.disabled = false; });
+  }
 
   function read(name) {
     var m = css.match(new RegExp('--set-' + name + ':\\s*([^;]+);'));
@@ -444,10 +492,18 @@
       var value = el.name.indexOf('font-') === 0 ? '"' + el.value + '"' : el.value;
       out = out.replace(new RegExp('(--set-' + el.name + ':\\s*)[^;]+;'), '$1' + value + ';');
     });
+    var imports = Object.keys(added).filter(function (name) {
+      return Array.prototype.some.call(form.elements, function (el) { return el.value === name && el.name.indexOf('font-') === 0; });
+    }).map(function (name) { return '@import url("' + added[name] + '");'; });
+    if (imports.length) {
+      out = out.replace(/@import url\("https:\/\/fonts[^\n]*\n/, function (line) { return line + imports.join('\n') + '\n'; });
+    }
     return out;
   }
 
   form.addEventListener('input', paint);
+  addButton.addEventListener('click', addFont);
+  own.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addFont(); } });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   form.addEventListener('reset', function () { setTimeout(paint, 0); });
   button.addEventListener('click', function () {
@@ -463,7 +519,7 @@
     return r.text();
   }).then(function (text) {
     css = text; build(); paint();
-    button.disabled = false; status.textContent = '';
+    button.disabled = false; addButton.disabled = false; status.textContent = '';
   }).catch(function () {
     status.textContent = 'Could not load the theme. Refresh, or use the plain download on the main page.';
   });
