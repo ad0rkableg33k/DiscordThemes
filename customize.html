@@ -436,9 +436,16 @@
   function lookUp(name) {
     var base = 'https://fonts.googleapis.com/css2?family=' + name.replace(/ /g, '+');
     var urls = [base + ':wght@400;700&display=swap', base + '&display=swap'];
+    // load as a stylesheet: fetch() cannot read Google's "no such font" reply
     function attempt(i) {
       if (i >= urls.length) return Promise.resolve(null);
-      return fetch(urls[i]).then(function (r) { return r.ok ? urls[i] : attempt(i + 1); });
+      return new Promise(function (resolve) {
+        var link = document.createElement('link');
+        link.rel = 'stylesheet'; link.href = urls[i];
+        link.onload = function () { resolve(urls[i]); };
+        link.onerror = function () { link.remove(); resolve(attempt(i + 1)); };
+        document.head.appendChild(link);
+      });
     }
     return attempt(0);
   }
@@ -457,17 +464,14 @@
       name = titled;
       return lookUp(name);
     }).then(function (url) {
-      if (!url) { ownStatus.textContent = 'Google Fonts has no "' + typed + '". Check the spelling and capitals.'; return; }
-      var link = document.createElement('link');
-      link.rel = 'stylesheet'; link.href = url;
-      document.head.appendChild(link);
+      if (!url) { ownStatus.textContent = 'Could not load "' + typed + '". Check the spelling and capitals on fonts.google.com. An ad blocker can also block it.'; return; }
       added[name] = url;
       fonts.push(name);
       controls.querySelectorAll('select[name^="font-"]').forEach(function (s) { s.add(new Option(name, name)); });
       ownStatus.textContent = 'Added ' + name + '. Pick it in any dropdown.';
       own.value = '';
     }).catch(function () {
-      ownStatus.textContent = 'Could not reach Google Fonts. Try again.';
+      ownStatus.textContent = 'Something went wrong adding that font. Try again.';
     }).then(function () { addButton.disabled = false; });
   }
 
