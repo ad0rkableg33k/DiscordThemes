@@ -39,7 +39,7 @@ You can install more than one theme at once — they won't conflict — and just
 
 ## Cursor packs for Mac and Windows
 
-Every theme's cursors are also available as standalone packs in [`cursors/mac-windows/`](cursors/mac-windows), with a cursor for every pointer type and a smaller 32px set if they look too big on your screen. All five are in [`all-mac-windows-packs.zip`](cursors/mac-windows/all-mac-windows-packs.zip).
+Every theme's cursors are also available as standalone packs in [`cursors/mac-windows/`](cursors/mac-windows), with a cursor for every pointer type and a smaller 32px set if they look too big on your screen. All six are in [`all-mac-windows-packs.zip`](cursors/mac-windows/all-mac-windows-packs.zip).
 
 **Mac** (macOS 15 Sequoia or newer): install [MaCursor](https://github.com/writronic/MaCursor), open it, choose **File > Convert Theme...**, pick the theme folder from the unzipped pack, then select the theme in the library and apply it.
 

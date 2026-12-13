@@ -123,6 +123,7 @@
   .swatch.hex { background: linear-gradient(90deg, var(--teal), var(--purple), var(--green)); box-shadow: 0 0 12px var(--teal); }
   .swatch.sorrow { background: linear-gradient(90deg, #1b2a8a, var(--red)); box-shadow: 0 0 12px var(--red); }
   .swatch.onair { background: linear-gradient(90deg, #ffffff, var(--red)); box-shadow: 0 0 12px var(--red); }
+  .swatch.ray { background: linear-gradient(90deg, #5b45c9, #0a7be0, #14b8b0); box-shadow: 0 0 12px #0a7be0; }
 
   .card h2 {
     font-family: 'Creepster', cursive;
@@ -139,6 +140,7 @@
   .card.hex h2 { color: var(--teal); text-shadow: 0 0 6px var(--teal), 0 0 14px var(--purple); }
   .card.sorrow h2 { color: #ff4d4d; text-shadow: 0 0 6px var(--red), 0 0 14px #2a3fd6; }
   .card.onair h2 { color: #fff; text-shadow: 0 0 6px var(--red), 0 0 14px var(--red); }
+  .card.ray h2 { color: #5ff5e8; text-shadow: 0 0 6px #0a7be0, 0 0 14px #6d6af0; }
   .card p { color: #c9a8bd; font-size: 0.92rem; flex: 1; margin-top: 0; }
 
   .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
@@ -167,6 +169,7 @@
   .card.hex .btn { background: linear-gradient(135deg, var(--teal), var(--purple)); box-shadow: 0 0 8px var(--teal); color: #05080c; }
   .card.sorrow .btn { background: linear-gradient(135deg, #2a3fd6, var(--red)); box-shadow: 0 0 8px var(--red); }
   .card.onair .btn { background: linear-gradient(135deg, #ffffff, var(--red)); box-shadow: 0 0 8px var(--red); color: #1a0000; }
+  .card.ray .btn { background: linear-gradient(135deg, #6d6af0, #14b8b0); box-shadow: 0 0 8px #0a7be0; color: #050b22; }
   .card.pink .btn.alt { color: var(--pink-bright); }
   .card.green .btn.alt { color: var(--green); }
   .card.red .btn.alt { color: var(--red); }
@@ -176,6 +179,7 @@
   .card.hex .btn.alt { color: var(--teal); }
   .card.sorrow .btn.alt { color: #ff4d4d; }
   .card.onair .btn.alt { color: #fff; }
+  .card.ray .btn.alt { color: #5ff5e8; }
   .card.pink .btn:hover { box-shadow: 0 0 16px var(--pink), 0 0 30px var(--magenta); }
   .card.green .btn:hover { box-shadow: 0 0 16px var(--green), 0 0 30px var(--purple); }
   .card.red .btn:hover { box-shadow: 0 0 16px var(--red); }
@@ -185,6 +189,7 @@
   .card.hex .btn:hover { box-shadow: 0 0 16px var(--teal), 0 0 30px var(--purple); }
   .card.sorrow .btn:hover { box-shadow: 0 0 16px var(--red), 0 0 30px #2a3fd6; }
   .card.onair .btn:hover { box-shadow: 0 0 16px var(--red), 0 0 30px var(--red); }
+  .card.ray .btn:hover { box-shadow: 0 0 16px #0a7be0, 0 0 30px #14b8b0; }
   .card .btn.alt:hover { box-shadow: 0 0 10px currentColor !important; }
 
   /* cursors */
@@ -498,12 +503,42 @@
       </div>
     </div>
 
+    <div class="card ray">
+      <button class="shot" type="button" data-full="images/abyssal%20ray.png" data-title="Abyssal Ray" aria-label="Enlarge Abyssal Ray preview">
+        <img src="images/abyssal%20ray.png" alt="Abyssal Ray theme preview" loading="lazy">
+      </button>
+      <div class="swatch ray"></div>
+      <h2>Abyssal Ray</h2>
+      <p>Blue, purple and teal stingray theme. A stingray moon, glowing text, sparkles and clouds in every section, stingray cursors.</p>
+      <div class="cursor-strip">
+        <div class="label"><span>Cursors</span><a href="cursors/abyssal-ray-cursors.zip" download>Get the pack (.zip)</a></div>
+        <div class="cursor-row">
+          <a class="cur" href="cursors/abyssal-ray/pointer.png" download="abyssal-ray-pointer.png" title="Download pointer cursor (.png)"><img src="cursors/abyssal-ray/pointer.png" alt="Pointer cursor" loading="lazy"><span>Pointer</span></a>
+          <a class="cur" href="cursors/abyssal-ray/hover.png" download="abyssal-ray-hover.png" title="Download hover cursor (.png)"><img src="cursors/abyssal-ray/hover.png" alt="Hover cursor" loading="lazy"><span>Hover</span></a>
+          <a class="cur" href="cursors/abyssal-ray/loading.png" download="abyssal-ray-loading.png" title="Download loading cursor (.png)"><img src="cursors/abyssal-ray/loading.png" alt="Loading cursor" loading="lazy"><span>Loading</span></a>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="themes/abyssal-ray.theme.css" download>Download .theme.css</a>
+      </div>
+    </div>
+
   </div>
 
   <section class="packs" id="cursors">
     <h2>Cursor Packs</h2>
     <p>Every cursor from the themes, as standalone bundles. Each zip has the <code>.png</code> files plus ready-to-use Windows <code>.cur</code> files. Click any cursor to grab just that one.</p>
     <div class="pack-grid">
+    <div class="pack">
+      <h3>Abyssal Ray</h3>
+      <div class="cursor-row">
+          <a class="cur" href="cursors/abyssal-ray/pointer.png" download="abyssal-ray-pointer.png" title="Download pointer cursor (.png)"><img src="cursors/abyssal-ray/pointer.png" alt="Pointer cursor" loading="lazy"><span>Pointer</span></a>
+          <a class="cur" href="cursors/abyssal-ray/hover.png" download="abyssal-ray-hover.png" title="Download hover cursor (.png)"><img src="cursors/abyssal-ray/hover.png" alt="Hover cursor" loading="lazy"><span>Hover</span></a>
+          <a class="cur" href="cursors/abyssal-ray/loading.png" download="abyssal-ray-loading.png" title="Download loading cursor (.png)"><img src="cursors/abyssal-ray/loading.png" alt="Loading cursor" loading="lazy"><span>Loading</span></a>
+      </div>
+      <a class="btn" href="cursors/abyssal-ray-cursors.zip" download>Download pack (.zip)</a>
+    </div>
+
     <div class="pack">
       <h3>Amethyst Wyrm</h3>
       <div class="cursor-row">
@@ -556,7 +591,7 @@
     </div>
     <div class="pack-all">
       <a class="btn" href="cursors/all-cursor-packs.zip" download>Download all cursor packs (.zip)</a>
-      <small>All 5 packs in one zip</small>
+      <small>All 6 packs in one zip</small>
     </div>
   </section>
 
@@ -564,6 +599,7 @@
     <h2>Use the cursors on your Mac or Windows PC</h2>
     <p>These packs have a cursor for every pointer type (arrow, link, busy, text, resize and more), in two sizes: the normal one and a <code>-small-32px</code> one if the cursors look too big on your screen.</p>
     <div class="pack-grid">
+      <div class="pack"><h3>Abyssal Ray</h3><a class="btn" href="cursors/mac-windows/abyssal-ray-mac-windows.zip" download>Mac + Windows (.zip)</a><a class="btn" href="cursors/mac-windows/Install-Abyssal-Ray-Cursors.bat" download>Windows one-click (.bat)</a></div>
       <div class="pack"><h3>Amethyst Wyrm</h3><a class="btn" href="cursors/mac-windows/amethyst-wyrm-mac-windows.zip" download>Mac + Windows (.zip)</a><a class="btn" href="cursors/mac-windows/Install-Amethyst-Wyrm-Cursors.bat" download>Windows one-click (.bat)</a></div>
       <div class="pack"><h3>Bat Cave</h3><a class="btn" href="cursors/mac-windows/bat-cave-mac-windows.zip" download>Mac + Windows (.zip)</a><a class="btn" href="cursors/mac-windows/Install-Bat-Cave-Cursors.bat" download>Windows one-click (.bat)</a></div>
       <div class="pack"><h3>Hex &amp; Haunt</h3><a class="btn" href="cursors/mac-windows/hex-and-haunt-mac-windows.zip" download>Mac + Windows (.zip)</a><a class="btn" href="cursors/mac-windows/Install-Hex-and-Haunt-Cursors.bat" download>Windows one-click (.bat)</a></div>
@@ -571,7 +607,7 @@
       <div class="pack"><h3>On Air</h3><a class="btn" href="cursors/mac-windows/on-air-mac-windows.zip" download>Mac + Windows (.zip)</a><a class="btn" href="cursors/mac-windows/Install-On-Air-Cursors.bat" download>Windows one-click (.bat)</a></div>
     </div>
     <div class="pack-all">
-      <a class="btn" href="cursors/mac-windows/all-mac-windows-packs.zip" download>Download all 5 (.zip)</a>
+      <a class="btn" href="cursors/mac-windows/all-mac-windows-packs.zip" download>Download all 6 (.zip)</a>
     </div>
 
     <h3>On a Mac</h3>
