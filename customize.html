@@ -630,12 +630,15 @@
       var value = el.name.indexOf('font-') === 0 ? '"' + el.value + '"' : el.value;
       out = out.replace(new RegExp('(--set-' + el.name + ':\\s*)[^;]+;'), '$1' + value + ';');
     });
-    var imports = Object.keys(added).filter(function (name) {
-      return Array.prototype.some.call(form.elements, function (el) { return el.value === name && el.name.indexOf('font-') === 0; });
-    }).map(function (name) { return '@import url("' + added[name] + '");'; });
-    if (imports.length) {
-      out = out.replace(/@import url\("https:\/\/fonts[^\n]*\n/, function (line) { return line + imports.join('\n') + '\n'; });
-    }
+    // every picked font the theme does not already load needs its own @import
+    var urls = [];
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.name.indexOf('font-') !== 0) return;
+      var loaded = new RegExp('family=' + el.value.replace(/ /g, '\\+') + '[:&"]').test(css);
+      var u = fontUrl(el.value);
+      if (!loaded && urls.indexOf(u) < 0) urls.push(u);
+    });
+    out = withImports(out, urls);
     return out;
   }
 
