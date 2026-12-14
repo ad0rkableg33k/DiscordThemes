@@ -23,16 +23,16 @@
   --set-font-dm: "Inter";      /* messages and names in DMs */
   --set-font-channels: "Inter";
   --set-font-links: "Inter";
-  --set-color-text: #6fb8b8;  /* menus, buttons, everything else */
-  --set-color-header: #4bbfb8;
-  --set-color-chat: #6fb8b8;  /* messages in servers */
-  --set-color-dm: #6fb8b8;  /* messages and names in DMs */
-  --set-color-channels: #5f9aa6;  /* channel names */
+  --set-color-text: #7aaed4;  /* menus, buttons, everything else */
+  --set-color-header: #7aaed4;
+  --set-color-chat: #7aaed4;  /* messages in servers */
+  --set-color-dm: #7aaed4;  /* messages and names in DMs */
+  --set-color-channels: #7aaed4;  /* channel names */
   --set-color-links: #7aaed4;
-  --set-color-sub: #5f9aa6;  /* -# subtext */
+  --set-color-sub: #7aaed4;  /* -# subtext */
   --set-color-glow: #a0d7ff;  /* glow around the letters */
   --set-glow-text: 1;
-  --set-glow-links: 0;                 /* links and channel names */
+  --set-glow-links: 1.5;                 /* links and channel names */
 }
 /* ===================  END OF SETTINGS  =================== */
 

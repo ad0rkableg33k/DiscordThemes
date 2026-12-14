@@ -21,24 +21,24 @@
    Glow: 0 = off, 1 = default, 2 = double
    ============================================================ */
 :root {
-  --set-font-regular: "Staatliches";
+  --set-font-regular: "Special Elite";
   --set-font-h1: "Special Elite";      /* # headers */
   --set-font-h2: "Special Elite";        /* ## headers */
   --set-font-h3: "Special Elite";          /* ### headers */
-  --set-font-sub: "Staatliches"; /* -# subtext */
-  --set-font-chat: "Inter";   /* messages in servers */
-  --set-font-dm: "Lexend";     /* messages and names in DMs */
-  --set-font-channels: "Permanent Marker";
-  --set-font-links: "Permanent Marker";
+  --set-font-sub: "Cinzel"; /* -# subtext */
+  --set-font-chat: "Special Elite";   /* messages in servers */
+  --set-font-dm: "Special Elite";     /* messages and names in DMs */
+  --set-font-channels: "Special Elite";
+  --set-font-links: "Special Elite";
   --set-color-text: #ff4fd8;  /* menus, buttons, everything else */
-  --set-color-header: #ff00c8;
-  --set-color-chat: #ff0feb;  /* messages in servers */
-  --set-color-dm: #ff05de;  /* messages and names in DMs */
-  --set-color-channels: #ff0feb;  /* channel names */
-  --set-color-links: #f167f4;
+  --set-color-header: #ff7be9;
+  --set-color-chat: #ff4fd8;  /* messages in servers */
+  --set-color-dm: #ff4fd8;  /* messages and names in DMs */
+  --set-color-channels: #e48ad6;  /* channel names */
+  --set-color-links: #ff9ae8;
   --set-color-sub: #e48ad6;  /* -# subtext */
-  --set-color-glow: #ff00bb;  /* glow around the letters */
-  --set-glow-text: 1.5;
+  --set-color-glow: #ff2ec8;  /* glow around the letters */
+  --set-glow-text: 1;
   --set-glow-links: 1;                 /* links and channel names */
 }
 /* ===================  END OF SETTINGS  =================== */
