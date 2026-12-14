@@ -16,13 +16,13 @@
    Glow: 0 = off, 1 = default, 5 = a lot
    ============================================================ */
 :root {
-  --set-font-regular: "Space Grotesk";
+  --set-font-regular: "Inter";
   --set-font-header: "Fruktur";
   --set-header-style: italic;          /* italic or normal */
-  --set-font-chat: "Space Grotesk";    /* messages in servers */
-  --set-font-dm: "Space Grotesk";      /* messages and names in DMs */
-  --set-font-channels: "Space Grotesk";
-  --set-font-links: "Space Grotesk";
+  --set-font-chat: "Inter";    /* messages in servers */
+  --set-font-dm: "Inter";      /* messages and names in DMs */
+  --set-font-channels: "Inter";
+  --set-font-links: "Inter";
   --set-color-text: #6fb8b8;  /* menus, buttons, everything else */
   --set-color-header: #4bbfb8;
   --set-color-chat: #6fb8b8;  /* messages in servers */
