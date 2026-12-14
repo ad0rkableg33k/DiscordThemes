@@ -56,6 +56,7 @@
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.75rem;
     margin-bottom: 3.5rem;
+    align-items: start;
   }
   .card {
     background: var(--black-soft);
@@ -353,58 +354,6 @@
 <main>
   <div class="grid">
 
-    <div class="card pink">
-      <button class="shot" type="button" data-full="images/gothic%20punk.png" data-title="Gothic Punk" aria-label="Enlarge Gothic Punk preview">
-        <img src="images/gothic%20punk.png" alt="Gothic Punk theme preview" loading="lazy">
-      </button>
-      <div class="swatch pink"></div>
-      <h2>Gothic Punk</h2>
-      <p>Hot pink & magenta over black. The original — witchy glow on everything from headers to the cursor trail.</p>
-      <div class="actions">
-        <a class="btn" href="themes/gothic-punk-pink-magenta.theme.css" download>Download .theme.css</a>
-        <a class="btn alt" href="customize.html?theme=gothic-punk-pink-magenta">Customize</a>
-      </div>
-    </div>
-
-    <div class="card green">
-      <button class="shot" type="button" data-full="images/neon.png" data-title="Neon Coven" aria-label="Enlarge Neon Coven preview">
-        <img src="images/neon.png" alt="Neon Coven theme preview" loading="lazy">
-      </button>
-      <div class="swatch green"></div>
-      <h2>Neon Coven</h2>
-      <p>Neon green main color with purple accents. Same effects, totally different mood — more toxic-glow than witchy-glow.</p>
-      <div class="actions">
-        <a class="btn" href="themes/neon-coven-green-purple.theme.css" download>Download .theme.css</a>
-        <a class="btn alt" href="customize.html?theme=neon-coven-green-purple">Customize</a>
-      </div>
-    </div>
-
-    <div class="card red">
-      <button class="shot" type="button" data-full="images/blood%20coven.png" data-title="Blood Coven" aria-label="Enlarge Blood Coven preview">
-        <img src="images/blood%20coven.png" alt="Blood Coven theme preview" loading="lazy">
-      </button>
-      <div class="swatch red"></div>
-      <h2>Blood Coven</h2>
-      <p>Blood red main color, and regular body text set to glowing black — a red halo around black text for that "shadow made visible" look.</p>
-      <div class="actions">
-        <a class="btn" href="themes/blood-coven-red-black.theme.css" download>Download .theme.css</a>
-        <a class="btn alt" href="customize.html?theme=blood-coven-red-black">Customize</a>
-      </div>
-    </div>
-
-    <div class="card pinkgreen">
-      <button class="shot" type="button" data-full="images/static.png" data-title="Static Shock" aria-label="Enlarge Static Shock preview">
-        <img src="images/static.png" alt="Static Shock theme preview" loading="lazy">
-      </button>
-      <div class="swatch pinkgreen"></div>
-      <h2>Static Shock</h2>
-      <p>Hot pink as the main color with neon green accents throughout — same black background, same glow effects, just a punchier two-tone combo.</p>
-      <div class="actions">
-        <a class="btn" href="themes/pink-neon-static.theme.css" download>Download .theme.css</a>
-        <a class="btn alt" href="customize.html?theme=pink-neon-static">Customize</a>
-      </div>
-    </div>
-
     <div class="card dragon">
       <button class="shot" type="button" data-full="images/amathyst%20dragon.png" data-title="Amethyst Wyrm" aria-label="Enlarge Amethyst Wyrm preview">
         <img src="images/amathyst%20dragon.png" alt="Amethyst Wyrm theme preview" loading="lazy">
@@ -423,6 +372,28 @@
       <div class="actions">
         <a class="btn" href="themes/dragon-theme.theme.css" download>Download .theme.css</a>
         <a class="btn alt" href="customize.html?theme=dragon-theme">Customize</a>
+      </div>
+    </div>
+
+    <div class="card ray">
+      <button class="shot" type="button" data-full="images/abyssal%20ray.png" data-title="Abyssal Ray" aria-label="Enlarge Abyssal Ray preview">
+        <img src="images/abyssal%20ray.png" alt="Abyssal Ray theme preview" loading="lazy">
+      </button>
+      <div class="swatch ray"></div>
+      <h2>Abyssal Ray</h2>
+      <p>Made for terratwistedx.</p>
+      <p>Blue, purple and teal stingray theme. A stingray moon, glowing text, sparkles and clouds in every section, stingray cursors.</p>
+      <div class="cursor-strip">
+        <div class="label"><span>Cursors</span><a href="cursors/abyssal-ray-cursors.zip" download>Get the pack (.zip)</a></div>
+        <div class="cursor-row">
+          <a class="cur" href="cursors/abyssal-ray/pointer.png" download="abyssal-ray-pointer.png" title="Download pointer cursor (.png)"><img src="cursors/abyssal-ray/pointer.png" alt="Pointer cursor" loading="lazy"><span>Pointer</span></a>
+          <a class="cur" href="cursors/abyssal-ray/hover.png" download="abyssal-ray-hover.png" title="Download hover cursor (.png)"><img src="cursors/abyssal-ray/hover.png" alt="Hover cursor" loading="lazy"><span>Hover</span></a>
+          <a class="cur" href="cursors/abyssal-ray/loading.png" download="abyssal-ray-loading.png" title="Download loading cursor (.png)"><img src="cursors/abyssal-ray/loading.png" alt="Loading cursor" loading="lazy"><span>Loading</span></a>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="themes/abyssal-ray.theme.css" download>Download .theme.css</a>
+        <a class="btn alt" href="customize.html?theme=abyssal-ray">Customize</a>
       </div>
     </div>
 
@@ -513,25 +484,55 @@
       </div>
     </div>
 
-    <div class="card ray">
-      <button class="shot" type="button" data-full="images/abyssal%20ray.png" data-title="Abyssal Ray" aria-label="Enlarge Abyssal Ray preview">
-        <img src="images/abyssal%20ray.png" alt="Abyssal Ray theme preview" loading="lazy">
+    <div class="card pink">
+      <button class="shot" type="button" data-full="images/gothic%20punk.png" data-title="Gothic Punk" aria-label="Enlarge Gothic Punk preview">
+        <img src="images/gothic%20punk.png" alt="Gothic Punk theme preview" loading="lazy">
       </button>
-      <div class="swatch ray"></div>
-      <h2>Abyssal Ray</h2>
-      <p>Made for terratwistedx.</p>
-      <p>Blue, purple and teal stingray theme. A stingray moon, glowing text, sparkles and clouds in every section, stingray cursors.</p>
-      <div class="cursor-strip">
-        <div class="label"><span>Cursors</span><a href="cursors/abyssal-ray-cursors.zip" download>Get the pack (.zip)</a></div>
-        <div class="cursor-row">
-          <a class="cur" href="cursors/abyssal-ray/pointer.png" download="abyssal-ray-pointer.png" title="Download pointer cursor (.png)"><img src="cursors/abyssal-ray/pointer.png" alt="Pointer cursor" loading="lazy"><span>Pointer</span></a>
-          <a class="cur" href="cursors/abyssal-ray/hover.png" download="abyssal-ray-hover.png" title="Download hover cursor (.png)"><img src="cursors/abyssal-ray/hover.png" alt="Hover cursor" loading="lazy"><span>Hover</span></a>
-          <a class="cur" href="cursors/abyssal-ray/loading.png" download="abyssal-ray-loading.png" title="Download loading cursor (.png)"><img src="cursors/abyssal-ray/loading.png" alt="Loading cursor" loading="lazy"><span>Loading</span></a>
-        </div>
-      </div>
+      <div class="swatch pink"></div>
+      <h2>Gothic Punk</h2>
+      <p>Hot pink & magenta over black. The original — witchy glow on everything from headers to the cursor trail.</p>
       <div class="actions">
-        <a class="btn" href="themes/abyssal-ray.theme.css" download>Download .theme.css</a>
-        <a class="btn alt" href="customize.html?theme=abyssal-ray">Customize</a>
+        <a class="btn" href="themes/gothic-punk-pink-magenta.theme.css" download>Download .theme.css</a>
+        <a class="btn alt" href="customize.html?theme=gothic-punk-pink-magenta">Customize</a>
+      </div>
+    </div>
+
+    <div class="card green">
+      <button class="shot" type="button" data-full="images/neon.png" data-title="Neon Coven" aria-label="Enlarge Neon Coven preview">
+        <img src="images/neon.png" alt="Neon Coven theme preview" loading="lazy">
+      </button>
+      <div class="swatch green"></div>
+      <h2>Neon Coven</h2>
+      <p>Neon green main color with purple accents. Same effects, totally different mood — more toxic-glow than witchy-glow.</p>
+      <div class="actions">
+        <a class="btn" href="themes/neon-coven-green-purple.theme.css" download>Download .theme.css</a>
+        <a class="btn alt" href="customize.html?theme=neon-coven-green-purple">Customize</a>
+      </div>
+    </div>
+
+    <div class="card red">
+      <button class="shot" type="button" data-full="images/blood%20coven.png" data-title="Blood Coven" aria-label="Enlarge Blood Coven preview">
+        <img src="images/blood%20coven.png" alt="Blood Coven theme preview" loading="lazy">
+      </button>
+      <div class="swatch red"></div>
+      <h2>Blood Coven</h2>
+      <p>Blood red main color, and regular body text set to glowing black — a red halo around black text for that "shadow made visible" look.</p>
+      <div class="actions">
+        <a class="btn" href="themes/blood-coven-red-black.theme.css" download>Download .theme.css</a>
+        <a class="btn alt" href="customize.html?theme=blood-coven-red-black">Customize</a>
+      </div>
+    </div>
+
+    <div class="card pinkgreen">
+      <button class="shot" type="button" data-full="images/static.png" data-title="Static Shock" aria-label="Enlarge Static Shock preview">
+        <img src="images/static.png" alt="Static Shock theme preview" loading="lazy">
+      </button>
+      <div class="swatch pinkgreen"></div>
+      <h2>Static Shock</h2>
+      <p>Hot pink as the main color with neon green accents throughout — same black background, same glow effects, just a punchier two-tone combo.</p>
+      <div class="actions">
+        <a class="btn" href="themes/pink-neon-static.theme.css" download>Download .theme.css</a>
+        <a class="btn alt" href="customize.html?theme=pink-neon-static">Customize</a>
       </div>
     </div>
 
