@@ -358,9 +358,72 @@
   #preview { display: flex; border-radius: 10px; overflow: hidden; background: #111a42; color: #6fb8b8; min-height: 100%; }
   #side { width: 34%; background: #0c1232; padding: 1rem 0.75rem; color: #5f9aa6; }
   #main { flex: 1; padding: 1rem; background: linear-gradient(135deg, #0b2450, #1d1850 55%, #0d3a48); }
+  /* ── Site Nav ── */
+  .site-nav {
+    --pink: #ff2d78; --pink-glow: #ff2d7844; --muted: #9966aa;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: rgba(10,0,8,0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--pink);
+    box-shadow: 0 0 20px var(--pink-glow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .site-nav .nav-logo {
+    font-family: 'Bebas Neue', "Segoe UI Symbol", sans-serif;
+    font-size: 1.4rem;
+    color: var(--pink);
+    text-shadow: 0 0 12px var(--pink);
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+
+  .site-nav .nav-links {
+    display: flex;
+    gap: 0.2rem;
+    flex-wrap: wrap;
+    list-style: none;
+  }
+
+  .site-nav .nav-links a {
+    font-family: 'Bebas Neue', "Segoe UI Symbol", sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .site-nav .nav-links a:hover, .site-nav .nav-links a.active {
+    color: var(--pink);
+    border-color: var(--pink);
+    text-shadow: 0 0 8px var(--pink);
+    background: rgba(255,45,120,0.08);
+  }
 </style>
 </head>
 <body>
+<nav class="site-nav">
+  <a class="nav-logo" href="https://ad0rkableg33k.github.io/FontGenerator.html/">［𝔽𝖆𝖓𝖈𝕪 𝔽𝖔𝖓𝕥 𝕲𝖊𝖓𝖊𝖗𝕒𝕥𝖔𝖗］</a>
+  <ul class="nav-links">
+    <li><a href="https://ad0rkableg33k.github.io/Nightwood-Oracle/" target="_blank">［𝕌ηѕ𝕠ℓι𝕔ιтє𝕕 ᦔєᥴк 𝓅𝖎𝒸𝖘|τⲇⲅⲟτ &amp; ⲟⲅⲇⲥⳑⲉ］</a></li>
+    <li><a href="https://ad0rkableg33k.github.io/realityisbuffering/" target="_blank">［яєʌ𝓵ɪтყ ɪѕ вuƒƒєяɪηｇ］</a></li>
+    <li><a href="https://ad0rkableg33k.github.io/FontGenerator.html/" target="_blank">𝔽𝖆𝖓𝖈𝕪 𝔽𝖔𝖓𝕥 𝕲𝖊𝖓𝖊𝖗𝕒𝕥𝖔𝖗</a></li>
+    <li><a href="./" class="active">Discord Themes</a></li>
+    <li><a href="https://github.com/ad0rkableg33k" target="_blank">［𝙶𝙸𝚃ＨＵＢ］</a></li>
+    <li><a href="https://www.youtube.com/@ad0rkableg33k" target="_blank">［ყoυtυbᥱ］</a></li>
+  </ul>
+</nav>
+
 <header>
   <h1>Customize</h1>
   <p>Pick fonts and colors, set the glow, download your version of <span id="theme-name">Abyssal Ray</span>. <a href="./" style="color:#5ff5e8">Back to all themes</a></p>
